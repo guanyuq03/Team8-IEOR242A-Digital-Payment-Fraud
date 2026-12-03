@@ -1,0 +1,4 @@
+Dataset,Transactions,Fraud_Count,Fraud_Rate_Percent
+Training,413378,14538,3.516878014795175
+Validation,88581,3042,3.434145019812375
+Testing,88581,3083,3.480430340592226
