@@ -1,0 +1,7 @@
+random_forest_policy_vs,saving_pct,ci_low,ci_high,share_of_resamples_rf_cheaper
+Approve everything,36.755,33.701,39.686,1.0
+Block when p > 0.5,25.507,22.166,28.839,1.0
+Block when p > t (tuned),18.776,15.067,22.575,1.0
+Verify when p > t (tuned),4.016,2.222,6.04,1.0
+Cost-aware policy: Logistic regression,14.932,11.397,18.393,1.0
+Cost-aware policy: CART,11.058,7.841,14.31,1.0

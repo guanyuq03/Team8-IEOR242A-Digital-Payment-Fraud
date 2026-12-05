@@ -1,0 +1,18 @@
+segment_type,segment,transactions,fraud_rate_pct,mean_predicted_pct,legit_verified_pct,legit_blocked_pct,fraud_verified_or_blocked_pct,legit_verified_per_fraud_caught
+ProductCD,C,9388,13.53,12.21,28.5,0.52,87.32,2.12
+ProductCD,H,2562,6.4,6.23,23.48,0.25,75.61,4.59
+ProductCD,R,4190,5.06,4.91,12.97,0.28,81.6,3.05
+ProductCD,S,2973,4.84,8.23,60.3,0.0,80.56,14.71
+ProductCD,W,69468,1.86,2.38,10.12,0.0,58.24,9.16
+card6,credit,20785,6.37,7.22,29.39,0.25,80.97,5.38
+card6,debit,67053,2.6,2.77,9.18,0.02,68.23,5.05
+card4,american express,836,2.51,4.19,19.75,0.0,71.43,10.73
+card4,discover,925,8.54,7.7,34.16,0.12,74.68,4.92
+card4,mastercard,29134,3.16,4.14,17.42,0.06,77.01,6.95
+card4,visa,56942,3.59,3.59,11.56,0.08,72.24,4.32
+amount_band,<$25,7227,7.96,8.18,20.44,0.23,83.48,2.86
+amount_band,$25-50,22628,3.01,3.0,9.1,0.01,73.02,4.02
+amount_band,$50-100,24484,2.77,2.94,10.18,0.08,69.47,5.19
+amount_band,$100-200,20325,2.83,3.85,18.04,0.05,67.36,9.2
+amount_band,$200-500,10340,3.66,4.16,17.4,0.04,74.07,6.2
+amount_band,>$500,3577,5.42,5.79,27.25,0.3,81.44,5.9

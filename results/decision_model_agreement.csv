@@ -1,0 +1,5 @@
+,Baseline rates (product x card type),Logistic regression,CART,Random forest
+Baseline rates (product x card type),100.0,85.5,81.3,81.4
+Logistic regression,85.5,100.0,83.3,86.2
+CART,81.3,83.3,100.0,86.3
+Random forest,81.4,86.2,86.3,100.0
