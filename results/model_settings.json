@@ -1,0 +1,17 @@
+{
+  "seed": 242,
+  "logreg_C": 0.01,
+  "cart": {
+    "max_depth": 20,
+    "min_samples_leaf": 50,
+    "leaves": 1755
+  },
+  "rf": {
+    "n_estimators": 300,
+    "max_features": 0.3,
+    "min_samples_leaf": 2,
+    "max_samples": 0.3
+  },
+  "n_features_linear": 99,
+  "n_features_tree": 104
+}

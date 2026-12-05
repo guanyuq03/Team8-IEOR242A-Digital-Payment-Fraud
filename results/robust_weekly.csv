@@ -1,0 +1,6 @@
+week,transactions,fraud_rate_pct,Approve everything,Block when p > 0.5,Verify when p > t (tuned),Cost-aware policy: Logistic regression,Cost-aware policy: Random forest,rf_saving_vs_approve_all_pct,rf_saving_vs_verify_rule_pct
+1,21975,3.072,4.516,3.994,3.11,3.994,3.031,32.873,2.543
+2,20656,3.064,4.116,3.647,3.046,3.272,2.999,27.14,1.536
+3,20508,3.511,5.062,4.55,3.555,3.768,3.461,31.623,2.635
+4,17818,4.131,6.948,5.325,4.099,4.421,3.694,46.832,9.867
+5,7624,4.184,7.572,6.22,4.227,4.949,4.149,45.212,1.846
