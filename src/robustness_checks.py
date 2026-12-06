@@ -36,8 +36,16 @@ def main():
 
     # 1) Paired bootstrap.
     rng = np.random.default_rng(SEED)
-    idx = rng.integers(0, n, size=(N_BOOT, n))
-    tot = {k: c[idx].sum(axis=1) for k, c in cost.items()}
+    # Resample in batches to avoid allocating the full (N_BOOT, n) index matrix.
+    # This is particularly important for laptops with limited memory.
+    batch_size = 50
+    chunks = {k: [] for k in cost}
+    for start in range(0, N_BOOT, batch_size):
+        b = min(batch_size, N_BOOT - start)
+        idx = rng.integers(0, n, size=(b, n))
+        for k, c in cost.items():
+            chunks[k].append(c[idx].sum(axis=1))
+    tot = {k: np.concatenate(parts) for k, parts in chunks.items()}
     rows = []
     for other in ["Approve everything", "Block when p > 0.5", "Block when p > t (tuned)", "Verify when p > t (tuned)", LRP,
                   "Cost-aware policy: CART"]:
