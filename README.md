@@ -69,6 +69,31 @@ The chronological dataset summary is saved in:
 
 `results/split_summary.csv`
 
-All models should use the same chronological split boundaries and feature definitions for a fair comparison.
+All models should use the same chronological split boundaries for a fair comparison. The original EDA notebook documents 30 initial candidate features; the model-training script uses a revised transformation of those input fields, implemented in `src/data_utils.py`.
 
 The selected features are an initial modeling configuration rather than a validated optimal feature set.
+
+## Models, Decision Analysis, and Prototype
+
+A summary of the results is in `RESULTS_DRAFT.md`; the draft final report is in `report/`.
+
+The modeling pipeline replaces the raw relative `TransactionDT` with a 24-hour cyclic phase. Because the origin of `TransactionDT` is not published, this phase should **not** be interpreted as a verified local clock hour. High-cardinality card/address codes are frequency-encoded using training data only. The final labeled test partition was inspected during an earlier modeling iteration; see `RESULTS_DRAFT.md` for the evaluation caveat.
+
+### Reproducing the results
+
+1. Place `ieee-fraud-detection.zip` in `data/` and run `pip install -r requirements.txt`.
+2. `python src/train_models.py --data data/ieee-fraud-detection.zip` trains the baselines, logistic regression, CART, and random forest (about 7 minutes) and writes `results/model_*.csv`, `results/predictions_*.csv`, and figures 07-09.
+3. `python src/decision_analysis.py` runs the approve / verify / block cost analysis and the sensitivity analysis (`results/decision_*.csv`, figures 10-13).
+4. `python src/robustness_checks.py` runs the bootstrap intervals, wrong-assumption, segment, weekly, and calibration checks (`results/robust_*.csv`, figures 14-15).
+
+Cost assumptions and their sources are listed in `results/cost_assumptions.csv`.
+
+### Running the prototype
+
+`streamlit run app.py` (on macOS you can also double-click `run_prototype.command`).
+
+The prototype uses the saved predictions in `results/`, so it runs without the Kaggle data and without training.
+
+### AI use
+
+Claude (Anthropic) was used to write and run much of the modeling, decision-analysis, and prototype code and to draft the results summary and report. The team reviews the code and results and is responsible for the content.

@@ -1,0 +1,10 @@
+,group,total_cost,cost_per_txn,pct_approve,pct_verify,pct_block,fraud_dollars_approved_pct,legit_blocked_pct,legit_verified_pct,threshold,saving_vs_approve_all_pct
+Approve everything,no model,469608.521,5.301,100.0,0.0,0.0,100.0,0.0,0.0,,0.0
+Verify when amount > T,no model,480611.758,5.426,97.896,2.104,0.0,69.772,0.0,2.036,774.0,-2.343
+Block when p > 0.5,one threshold (uses RF p),398695.711,4.501,98.937,0.0,1.063,82.877,0.186,0.0,0.5,15.1
+Block when p > t (tuned),one threshold (uses RF p),365655.474,4.128,97.523,0.0,2.477,63.852,1.073,0.0,0.234,22.136
+Verify when p > t (tuned),one threshold (uses RF p),309427.458,3.493,85.889,14.111,0.0,30.701,0.0,12.075,0.067,34.109
+Cost-aware policy: Baseline rates (product x card type),cost-aware,446224.737,5.037,87.523,12.477,0.0,86.724,0.0,11.414,,4.979
+Cost-aware policy: Logistic regression,cost-aware,349132.968,3.941,85.305,14.575,0.12,39.529,0.023,13.032,,25.654
+Cost-aware policy: CART,cost-aware,333928.521,3.77,87.558,11.68,0.762,39.033,0.219,10.535,,28.892
+Cost-aware policy: Random forest,cost-aware,297001.814,3.353,83.819,15.613,0.568,25.833,0.071,14.032,,36.755
