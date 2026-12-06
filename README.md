@@ -69,13 +69,15 @@ The chronological dataset summary is saved in:
 
 `results/split_summary.csv`
 
-All models should use the same chronological split boundaries and feature definitions for a fair comparison.
+All models should use the same chronological split boundaries for a fair comparison. The original EDA notebook documents 30 initial candidate features; the model-training script uses a revised transformation of those input fields, implemented in `src/data_utils.py`.
 
 The selected features are an initial modeling configuration rather than a validated optimal feature set.
 
 ## Models, Decision Analysis, and Prototype
 
 A summary of the results is in `RESULTS_DRAFT.md`; the draft final report is in `report/`.
+
+The modeling pipeline replaces the raw relative `TransactionDT` with a 24-hour cyclic phase. Because the origin of `TransactionDT` is not published, this phase should **not** be interpreted as a verified local clock hour. High-cardinality card/address codes are frequency-encoded using training data only. The final labeled test partition was inspected during an earlier modeling iteration; see `RESULTS_DRAFT.md` for the evaluation caveat.
 
 ### Reproducing the results
 
