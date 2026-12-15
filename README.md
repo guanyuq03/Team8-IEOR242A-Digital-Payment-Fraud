@@ -75,7 +75,7 @@ The selected features are an initial modeling configuration rather than a valida
 
 ## Models, Decision Analysis, and Prototype
 
-A summary of the results is in `RESULTS_DRAFT.md`; the draft final report is in `report/`.
+A summary of the results is in `RESULTS_DRAFT.md`; the final report is in `report/`.
 
 The modeling pipeline replaces the raw relative `TransactionDT` with a 24-hour cyclic phase. Because the origin of `TransactionDT` is not published, this phase should **not** be interpreted as a verified local clock hour. High-cardinality card/address codes are frequency-encoded using training data only. The final labeled test partition was inspected during an earlier modeling iteration; see `RESULTS_DRAFT.md` for the evaluation caveat.
 
@@ -90,9 +90,13 @@ Cost assumptions and their sources are listed in `results/cost_assumptions.csv`.
 
 ### Running the prototype
 
-`streamlit run app.py` (on macOS you can also double-click `run_prototype.command`).
+**Main prototype:** open `dashboard.html` in any web browser (double-click the file). It is a single self-contained page with the saved model predictions built in, so it needs no installation, no Kaggle data, and no training. Use the sliders on the left to change the cost assumptions; every view updates live.
 
-The prototype uses the saved predictions in `results/`, so it runs without the Kaggle data and without training.
+**Streamlit version (same calculations):** `pip install -r requirements.txt`, then `streamlit run app.py` (on macOS you can also double-click `run_prototype.command`). It uses the saved predictions in `results/`, so it also runs without the Kaggle data and without training.
+
+### Final report
+
+The final report is in `report/Team8_Final_Report_v2.docx`.
 
 ### AI use
 
